@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Lens — Interactive Thin Lens Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Lantern Lens</h1>
+    <p>Interactive thin lens laboratory. Change the object distance and focal length, watch the principal rays form the image, and compare the measured position with the thin-lens formula.</p>
+  </header>
+
+  <main>
+    <section class="bench">
+      <canvas id="diagram" width="900" height="420" aria-label="Ray diagram of thin lens"></canvas>
+    </section>
+
+    <section class="controls">
+      <div class="control-group">
+        <label for="do">Object distance <span id="do-val">40</span> cm</label>
+        <input type="range" id="do" min="8" max="90" step="0.5" value="40">
+      </div>
+      <div class="control-group">
+        <label for="f">Focal length <span id="f-val">20</span> cm</label>
+        <input type="range" id="f" min="-40" max="40" step="0.5" value="20">
+        <small>Positive: converging (convex). Negative: diverging (concave).</small>
+      </div>
+      <div class="buttons">
+        <button id="reset" type="button">Reset</button>
+        <button id="save" type="button">Save experiment</button>
+        <button id="clear-saves" type="button">Clear saved</button>
+      </div>
+    </section>
+
+    <section class="readouts">
+      <div class="card">
+        <h2>Measurements</h2>
+        <dl>
+          <dt>Object distance <var>d<sub>o</sub></var></dt>
+          <dd id="ro-do">40 cm</dd>
+          <dt>Focal length <var>f</var></dt>
+          <dd id="ro-f">20 cm</dd>
+          <dt>Image distance <var>d<sub>i</sub></var> (formula)</dt>
+          <dd id="ro-di">—</dd>
+          <dt>Magnification <var>m</var></dt>
+          <dd id="ro-m">—</dd>
+          <dt>Image character</dt>
+          <dd id="ro-type">—</dd>
+        </dl>
+        <p class="formula">Thin-lens equation: <var>1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub></var></p>
+      </div>
+      <div class="card">
+        <h2>Saved experiments</h2>
+        <ul id="saves"></ul>
+        <p class="hint">Saved in this browser only (localStorage).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lantern Lens · open index.html · no account · no network</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
